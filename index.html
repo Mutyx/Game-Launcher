@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MutyX Launcher</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+</head>
+<body>
+  
+  <div class="custom-title-bar">
+    <div class="title-bar-drag">
+      <div class="title-bar-logo">MutyX</div>
+    </div>
+    <div class="window-controls">
+      <button class="window-control-btn" id="win-min"><span class="material-icons-round">remove</span></button>
+      <button class="window-control-btn" id="win-max"><span class="material-icons-round">crop_square</span></button>
+      <button class="window-control-btn" id="win-close"><span class="material-icons-round">close</span></button>
+    </div>
+  </div>
+
+  <div class="app-container">
+    <aside class="sidebar">
+      <div class="logo">MutyX</div>
+      <ul class="nav-links">
+        <li class="nav-item active" id="nav-library">
+          <span class="material-icons-round">grid_view</span>
+          Library
+        </li>
+
+        <li class="nav-item" id="btn-add-game">
+          <span class="material-icons-round">add_circle_outline</span>
+          Add Game
+        </li>
+      </ul>
+    </aside>
+
+    <main class="main-content">
+      <header class="header">
+        <div class="search-bar">
+          <span class="material-icons-round">search</span>
+          <input type="text" id="search-input" placeholder="Search games...">
+        </div>
+        <div class="top-actions">
+        </div>
+      </header>
+
+      <!-- Views -->
+      <div id="library-view" class="scroll-container">
+        <h1>Library</h1>
+        <div id="game-grid" class="game-grid"></div>
+      </div>
+
+      <div id="game-details-view" class="scroll-container" style="display: none;">
+        <button class="btn btn-secondary" id="btn-back-to-library" style="margin-bottom: 20px;">
+          <span class="material-icons-round">arrow_back</span> Back to Library
+        </button>
+        
+        <div class="game-details-content">
+          <div class="game-details-hero">
+            <img id="details-hero-image" src="" alt="Game Hero">
+            <div class="hero-overlay">
+              <h1 id="details-title">Game Title</h1>
+              <div class="hero-actions">
+                <button class="btn btn-primary btn-large" id="btn-details-play">
+                  <span class="material-icons-round">play_arrow</span> Play Now
+                </button>
+                <button class="btn btn-secondary btn-large" id="btn-details-edit">
+                  <span class="material-icons-round">edit</span> Edit
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="details-section">
+            <h2>Screenshots & Media</h2>
+            <div id="details-screenshots" class="screenshots-grid">
+              <div class="loading-placeholder">Searching for media...</div>
+            </div>
+          </div>
+
+
+        </div>
+      </div>
+
+
+    </main>
+  </div>
+
+  <!-- Add/Edit Game Modal -->
+  <div id="modal-overlay" class="modal-overlay">
+    <div class="modal">
+      <h2 id="modal-title">Add New Game</h2>
+      <form id="game-form">
+        <input type="hidden" id="game-id">
+        
+        <div class="modal-body">
+          <div class="form-row">
+            <label>Game Title</label>
+            <input type="text" id="game-title-input" required placeholder="Enter game name">
+          </div>
+
+          <div class="form-row">
+            <label>Executable</label>
+            <div class="input-with-btn">
+              <input type="text" id="game-path-input" required readonly placeholder="Select .exe file">
+              <button type="button" class="btn btn-secondary" id="btn-browse-exe">Browse</button>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label>Cover Image</label>
+            <div class="input-with-btn">
+              <input type="text" id="game-image-input" placeholder="Enter URL or select file">
+              <button type="button" class="btn btn-secondary" id="btn-browse-image">Browse</button>
+            </div>
+            <button type="button" class="btn btn-primary" id="btn-search-cover" style="width: 100%; margin-top: 10px;">Search Online</button>
+          </div>
+
+
+
+          <div id="search-results-container" class="search-results-container" style="display: none;">
+            <div id="search-status" style="font-size: 12px; color: var(--text-dim); margin-bottom: 5px;"></div>
+            <div id="search-results" class="search-results-grid"></div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-danger" id="btn-delete-game" style="display: none;">Delete</button>
+          <button type="button" class="btn btn-secondary" id="btn-close-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Game</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+
+  <script src="renderer.js"></script>
+</body>
+</html>
